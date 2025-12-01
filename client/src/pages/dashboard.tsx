@@ -4,6 +4,7 @@ import { queryClient, apiRequest } from "@/lib/queryClient";
 import { type Task, type Category, type InsertTask, type UpdateTask } from "@shared/schema";
 import { useToast } from "@/hooks/use-toast";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { ProgressDashboard } from "@/components/progress-dashboard";
 import { StatsPanel } from "@/components/stats-panel";
 import { CategoryFilter } from "@/components/category-filter";
 import { TaskForm } from "@/components/task-form";
