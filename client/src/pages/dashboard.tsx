@@ -173,10 +173,11 @@ export default function Dashboard() {
       <main className="container mx-auto px-4 py-6 md:px-6 lg:px-8">
         <ProgressDashboard tasks={tasks} />
 
-        <div className="space-y-6 mt-8">
-          <div>
-            <h2 className="text-2xl font-bold tracking-tight mb-1">My Tasks</h2>
-          </div>
+        <div className="border-t pt-8 mt-12">
+          <div className="space-y-6">
+            <div>
+              <h2 className="text-2xl font-bold tracking-tight">My Tasks</h2>
+            </div>
 
           <QuickAdd 
             onAdd={handleCreateTask}
@@ -203,6 +204,7 @@ export default function Dashboard() {
             onDelete={setDeletingTask}
             onReorder={handleReorder}
           />
+          </div>
         </div>
       </main>
 
