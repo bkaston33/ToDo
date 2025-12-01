@@ -27,11 +27,20 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { insertTaskSchema, CATEGORIES, PRIORITIES, CATEGORY_COLORS, type Task, type UpdateTask } from "@shared/schema";
+import { insertTaskSchema, CATEGORIES, PRIORITIES, CATEGORY_COLORS, type Task, type UpdateTask, type Category, type Priority } from "@shared/schema";
 import { Calendar as CalendarIcon, Loader2 } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { useEffect } from "react";
+
+interface FormValues {
+  title: string;
+  description: string | null;
+  category: Category;
+  priority: Priority;
+  completed: boolean;
+  dueDate: string | null;
+}
 
 interface EditTaskDialogProps {
   task: Task | null;
@@ -42,15 +51,15 @@ interface EditTaskDialogProps {
 }
 
 export function EditTaskDialog({ task, open, onOpenChange, onSubmit, isPending }: EditTaskDialogProps) {
-  const form = useForm({
+  const form = useForm<FormValues>({
     resolver: zodResolver(insertTaskSchema),
     defaultValues: {
       title: "",
       description: "",
-      category: "Work" as const,
-      priority: "Medium" as const,
+      category: "Work",
+      priority: "Medium",
       completed: false,
-      dueDate: null as string | null,
+      dueDate: null,
     },
   });
 
