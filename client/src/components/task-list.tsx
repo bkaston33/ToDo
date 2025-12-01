@@ -71,8 +71,16 @@ export function TaskList({
 
   const sortTasksByCompletion = (tasksToSort: Task[]) => {
     return [...tasksToSort].sort((a, b) => {
-      if (a.completed === b.completed) return 0;
-      return a.completed ? 1 : -1;
+      // First sort by completion status (incomplete first)
+      if (a.completed !== b.completed) {
+        return a.completed ? 1 : -1;
+      }
+      // Then sort by order field (respects drag-and-drop reordering)
+      const aOrder = a.order ? parseInt(a.order, 10) : Infinity;
+      const bOrder = b.order ? parseInt(b.order, 10) : Infinity;
+      if (aOrder !== bOrder) return aOrder - bOrder;
+      // Fallback to creation time
+      return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
     });
   };
 

@@ -60,7 +60,7 @@
       "recurrence": "none",
       "parentTaskId": null,
       "archived": false,
-      "order": "2",
+      "order": "1",
       "createdAt": "2025-12-01T23:34:33.795Z"
     },
     "f8026b83-51f5-41a8-904c-8da218377b46": {
@@ -74,7 +74,7 @@
       "recurrence": "none",
       "parentTaskId": null,
       "archived": false,
-      "order": "1",
+      "order": "2",
       "createdAt": "2025-12-01T23:35:34.038Z"
     }
   }
