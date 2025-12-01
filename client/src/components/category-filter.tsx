@@ -15,7 +15,7 @@ export function CategoryFilter({ tasks, activeCategory, onCategoryChange }: Cate
   };
 
   return (
-    <div className="flex flex-wrap items-center gap-2" data-testid="category-filter">
+    <div className="flex flex-wrap items-center gap-2 overflow-x-auto pb-2" data-testid="category-filter">
       <Button
         variant={activeCategory === null ? "default" : "outline"}
         size="sm"

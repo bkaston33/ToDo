@@ -145,8 +145,8 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen bg-background" data-testid="dashboard-page">
-      <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6 lg:px-8">
+      <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 safe-area-inset-top">
+        <div className="container mx-auto flex h-14 sm:h-16 items-center justify-between px-3 sm:px-4 md:px-6 lg:px-8">
           <div className="flex items-center gap-2">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
               <CheckCircle2 className="h-5 w-5 text-primary-foreground" />
@@ -170,7 +170,7 @@ export default function Dashboard() {
         </div>
       </header>
 
-      <main className="container mx-auto px-4 py-6 md:px-6 lg:px-8">
+      <main className="container mx-auto px-3 py-4 sm:px-4 sm:py-6 md:px-6 lg:px-8 safe-area-inset-bottom">
         <ProgressDashboard tasks={tasks} />
 
         <div className="border-t pt-8 mt-12">

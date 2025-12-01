@@ -45,16 +45,16 @@ export function ProgressDashboard({ tasks }: ProgressDashboardProps) {
       </div>
 
       {/* Overall Progress and Today's Stats */}
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid gap-4 sm:gap-6 grid-cols-1 lg:grid-cols-3">
         {/* Circular Progress with Gradient */}
-        <Card className="lg:col-span-1 flex items-center justify-center py-8 bg-gradient-to-br from-primary/5 to-primary/10 border-primary/20">
+        <Card className="flex items-center justify-center py-6 sm:py-8 bg-gradient-to-br from-primary/5 to-primary/10 border-primary/20 lg:col-span-1">
           <div data-testid="overall-progress-ring">
             <CircularProgress percentage={overallProgress} size={140} strokeWidth={12} />
           </div>
         </Card>
 
         {/* Urgent Attention: Overdue and Due Today */}
-        <Card className="lg:col-span-2 p-6 bg-gradient-to-br from-amber-500/5 to-amber-500/10 border-amber-500/20 hover-elevate">
+        <Card className="p-4 sm:p-6 bg-gradient-to-br from-amber-500/5 to-amber-500/10 border-amber-500/20 hover-elevate lg:col-span-2">
           <div className="space-y-4">
             <div className="flex items-start justify-between">
               <div>
@@ -108,7 +108,7 @@ export function ProgressDashboard({ tasks }: ProgressDashboardProps) {
       </div>
 
       {/* Category Progress Bars */}
-      <Card className="p-6 bg-gradient-to-br from-background to-muted/50 border-muted">
+      <Card className="p-4 sm:p-6 bg-gradient-to-br from-background to-muted/50 border-muted">
         <h2 className="text-lg font-semibold mb-4">Progress by Category</h2>
         <div className="space-y-4">
           {CATEGORIES.map((category) => {

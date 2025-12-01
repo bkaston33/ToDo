@@ -39,14 +39,14 @@ export function TaskCard({ task, onToggleComplete, onEdit, onDelete, isDragging 
       data-testid={`task-card-${task.id}`}
     >
       <CardContent className="p-4">
-        <div className="flex items-start gap-3">
-          <div className="cursor-grab active:cursor-grabbing text-muted-foreground mt-1 opacity-0 group-hover:opacity-100 transition-opacity" data-testid={`drag-handle-${task.id}`}>
+        <div className="flex items-start gap-2 sm:gap-3">
+          <div className="cursor-grab active:cursor-grabbing text-muted-foreground mt-1 opacity-0 sm:group-hover:opacity-100 transition-opacity flex-shrink-0" data-testid={`drag-handle-${task.id}`}>
             <GripVertical className="h-4 w-4" />
           </div>
           <Checkbox
             checked={task.completed}
             onCheckedChange={(checked) => onToggleComplete(task.id, checked as boolean)}
-            className="mt-1"
+            className="mt-1 flex-shrink-0"
             data-testid={`checkbox-task-${task.id}`}
           />
           
@@ -143,7 +143,7 @@ export function TaskCard({ task, onToggleComplete, onEdit, onDelete, isDragging 
             </div>
           </div>
 
-          <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+          <div className="flex items-center gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity flex-shrink-0">
             <Button
               variant="ghost"
               size="icon"
