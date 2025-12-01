@@ -88,6 +88,8 @@ export class FileStorage implements IStorage {
       priority: insertTask.priority,
       completed: insertTask.completed ?? false,
       dueDate: insertTask.dueDate ? new Date(insertTask.dueDate) : null,
+      recurrence: insertTask.recurrence ?? "none",
+      parentTaskId: null,
       createdAt: now,
     };
     data.tasks[id] = task;
@@ -120,14 +122,55 @@ export class FileStorage implements IStorage {
     }
     if (updates.completed !== undefined) {
       updatedTask.completed = updates.completed;
+      
+      // Handle recurring tasks: create next occurrence when completed
+      if (updates.completed && existingTask.recurrence && existingTask.recurrence !== "none" && existingTask.dueDate) {
+        const nextDueDate = this.calculateNextDueDate(new Date(existingTask.dueDate), existingTask.recurrence);
+        const nextTaskId = randomUUID();
+        const now = new Date();
+        
+        const nextTask: Task = {
+          id: nextTaskId,
+          title: existingTask.title,
+          description: existingTask.description,
+          category: existingTask.category,
+          priority: existingTask.priority,
+          completed: false,
+          dueDate: nextDueDate,
+          recurrence: existingTask.recurrence,
+          parentTaskId: id,
+          createdAt: now,
+        };
+        
+        data.tasks[nextTaskId] = nextTask;
+      }
     }
     if (updates.dueDate !== undefined) {
       updatedTask.dueDate = updates.dueDate ? new Date(updates.dueDate) : null;
+    }
+    if (updates.recurrence !== undefined) {
+      updatedTask.recurrence = updates.recurrence;
     }
 
     data.tasks[id] = updatedTask;
     writeData(data);
     return updatedTask;
+  }
+
+  private calculateNextDueDate(currentDate: Date, recurrence: string): Date {
+    const nextDate = new Date(currentDate);
+    switch (recurrence) {
+      case "daily":
+        nextDate.setDate(nextDate.getDate() + 1);
+        break;
+      case "weekly":
+        nextDate.setDate(nextDate.getDate() + 7);
+        break;
+      case "monthly":
+        nextDate.setMonth(nextDate.getMonth() + 1);
+        break;
+    }
+    return nextDate;
   }
 
   async deleteTask(id: string): Promise<boolean> {

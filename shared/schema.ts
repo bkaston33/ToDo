@@ -23,6 +23,9 @@ export type Category = typeof CATEGORIES[number];
 export const PRIORITIES = ["High", "Medium", "Low"] as const;
 export type Priority = typeof PRIORITIES[number];
 
+export const RECURRENCES = ["none", "daily", "weekly", "monthly"] as const;
+export type Recurrence = typeof RECURRENCES[number];
+
 export const tasks = pgTable("tasks", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   title: text("title").notNull(),
@@ -31,6 +34,8 @@ export const tasks = pgTable("tasks", {
   priority: text("priority").notNull().$type<Priority>(),
   completed: boolean("completed").notNull().default(false),
   dueDate: timestamp("due_date"),
+  recurrence: text("recurrence").notNull().default("none").$type<Recurrence>(),
+  parentTaskId: varchar("parent_task_id"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 
@@ -41,6 +46,7 @@ export const insertTaskSchema = z.object({
   priority: z.enum(PRIORITIES),
   completed: z.boolean().default(false),
   dueDate: z.string().optional().nullable(),
+  recurrence: z.enum(RECURRENCES).default("none"),
 });
 
 export const updateTaskSchema = z.object({
@@ -50,6 +56,7 @@ export const updateTaskSchema = z.object({
   priority: z.enum(PRIORITIES).optional(),
   completed: z.boolean().optional(),
   dueDate: z.string().optional().nullable(),
+  recurrence: z.enum(RECURRENCES).optional(),
 });
 
 export type InsertTask = z.infer<typeof insertTaskSchema>;
