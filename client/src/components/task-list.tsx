@@ -48,6 +48,8 @@ export function TaskList({
   onAddTask 
 }: TaskListProps) {
   const [draggedTaskId, setDraggedTaskId] = useState<string | null>(null);
+  const [dropTargetId, setDropTargetId] = useState<string | null>(null);
+  
   if (isLoading) {
     return (
       <div className="space-y-3" data-testid="task-list-loading">
@@ -93,29 +95,43 @@ export function TaskList({
 
   const handleDragEnd = () => {
     setDraggedTaskId(null);
+    setDropTargetId(null);
   };
 
-  const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
+  const handleTaskDragOver = (e: React.DragEvent<HTMLDivElement>, taskId: string) => {
     e.preventDefault();
-    const allTaskIds = [
+    e.dataTransfer.dropEffect = "move";
+    setDropTargetId(taskId);
+  };
+
+  const handleTaskDrop = (e: React.DragEvent<HTMLDivElement>, dropTaskId: string) => {
+    e.preventDefault();
+    if (!draggedTaskId || draggedTaskId === dropTaskId || !onReorder) return;
+
+    const allTasks = [
       ...overdueTasks,
       ...dueTodayTasks,
       ...otherPendingTasks
-    ].map(t => t.id);
-    
-    if (draggedTaskId && onReorder) {
-      onReorder(allTaskIds);
-    }
-    setDraggedTaskId(null);
-  };
+    ];
 
-  const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
-    e.preventDefault();
-    e.dataTransfer.dropEffect = "move";
+    const draggedIndex = allTasks.findIndex(t => t.id === draggedTaskId);
+    const dropIndex = allTasks.findIndex(t => t.id === dropTaskId);
+
+    if (draggedIndex === -1 || dropIndex === -1) return;
+
+    const newTasks = [...allTasks];
+    const [draggedItem] = newTasks.splice(draggedIndex, 1);
+    newTasks.splice(dropIndex, 0, draggedItem);
+
+    const newOrderedIds = newTasks.map(t => t.id);
+    onReorder(newOrderedIds);
+
+    setDraggedTaskId(null);
+    setDropTargetId(null);
   };
 
   return (
-    <div className="space-y-6" data-testid="task-list" onDragOver={handleDragOver} onDrop={handleDrop}>
+    <div className="space-y-6" data-testid="task-list">
       {overdueTasks.length > 0 && (
         <div className="space-y-3">
           <h2 className="text-sm font-medium text-red-600 dark:text-red-400 uppercase tracking-wide">
@@ -128,6 +144,10 @@ export function TaskList({
                 draggable
                 onDragStart={(e) => handleDragStart(e, task.id)}
                 onDragEnd={handleDragEnd}
+                onDragOver={(e) => handleTaskDragOver(e, task.id)}
+                onDrop={(e) => handleTaskDrop(e, task.id)}
+                onDragLeave={() => setDropTargetId(null)}
+                className={dropTargetId === task.id && draggedTaskId ? "border-b-2 border-primary" : ""}
               >
                 <TaskCard
                   task={task}
@@ -154,6 +174,10 @@ export function TaskList({
                 draggable
                 onDragStart={(e) => handleDragStart(e, task.id)}
                 onDragEnd={handleDragEnd}
+                onDragOver={(e) => handleTaskDragOver(e, task.id)}
+                onDrop={(e) => handleTaskDrop(e, task.id)}
+                onDragLeave={() => setDropTargetId(null)}
+                className={dropTargetId === task.id && draggedTaskId ? "border-b-2 border-primary" : ""}
               >
                 <TaskCard
                   task={task}
@@ -180,6 +204,10 @@ export function TaskList({
                 draggable
                 onDragStart={(e) => handleDragStart(e, task.id)}
                 onDragEnd={handleDragEnd}
+                onDragOver={(e) => handleTaskDragOver(e, task.id)}
+                onDrop={(e) => handleTaskDrop(e, task.id)}
+                onDragLeave={() => setDropTargetId(null)}
+                className={dropTargetId === task.id && draggedTaskId ? "border-b-2 border-primary" : ""}
               >
                 <TaskCard
                   task={task}

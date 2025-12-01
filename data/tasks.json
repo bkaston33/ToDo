@@ -10,7 +10,8 @@
       "completed": false,
       "dueDate": "2025-12-01T05:00:00.000Z",
       "createdAt": "2025-12-01T23:04:32.927Z",
-      "recurrence": "daily"
+      "recurrence": "daily",
+      "order": "3"
     },
     "7d1f7abb-ca36-4b67-9b71-dd04e7bc40fd": {
       "id": "7d1f7abb-ca36-4b67-9b71-dd04e7bc40fd",
@@ -21,7 +22,8 @@
       "completed": false,
       "dueDate": "2025-11-30T05:00:00.000Z",
       "createdAt": "2025-12-01T23:06:56.750Z",
-      "recurrence": "none"
+      "recurrence": "none",
+      "order": "0"
     },
     "5434ac95-b9f1-4e8e-a797-b6ed4d04bb64": {
       "id": "5434ac95-b9f1-4e8e-a797-b6ed4d04bb64",
@@ -32,7 +34,8 @@
       "completed": false,
       "dueDate": "2025-12-05T05:00:00.000Z",
       "createdAt": "2025-12-01T23:07:18.373Z",
-      "recurrence": "none"
+      "recurrence": "none",
+      "order": "4"
     },
     "39314b8f-506e-4c5c-8e2a-e344a4046fa8": {
       "id": "39314b8f-506e-4c5c-8e2a-e344a4046fa8",
@@ -43,7 +46,36 @@
       "completed": true,
       "dueDate": "2025-12-02T05:00:00.000Z",
       "createdAt": "2025-12-01T23:07:28.972Z",
-      "recurrence": "none"
+      "recurrence": "none",
+      "order": "5"
+    },
+    "86b2d0d3-9d17-4439-85fa-bccbb96f137b": {
+      "id": "86b2d0d3-9d17-4439-85fa-bccbb96f137b",
+      "title": "Watch MNF",
+      "description": null,
+      "category": "Personal",
+      "priority": "Medium",
+      "completed": false,
+      "dueDate": "2025-12-01T05:00:00.000Z",
+      "recurrence": "none",
+      "parentTaskId": null,
+      "archived": false,
+      "order": "2",
+      "createdAt": "2025-12-01T23:34:33.795Z"
+    },
+    "f8026b83-51f5-41a8-904c-8da218377b46": {
+      "id": "f8026b83-51f5-41a8-904c-8da218377b46",
+      "title": "Watch AGT video",
+      "description": null,
+      "category": "Personal",
+      "priority": "Medium",
+      "completed": false,
+      "dueDate": "2025-12-01T05:00:00.000Z",
+      "recurrence": "none",
+      "parentTaskId": null,
+      "archived": false,
+      "order": "1",
+      "createdAt": "2025-12-01T23:35:34.038Z"
     }
   }
 }
