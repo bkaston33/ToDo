@@ -1,6 +1,6 @@
 import { type User, type InsertUser, type Task, type InsertTask, type UpdateTask } from "@shared/schema";
 import { randomUUID } from "crypto";
-import { readFileSync, writeFileSync, existsSync } from "fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from "fs";
 import { join } from "path";
 
 const DATA_FILE = join(process.cwd(), "data", "tasks.json");
@@ -13,7 +13,7 @@ interface StorageData {
 function ensureDataDir() {
   const dataDir = join(process.cwd(), "data");
   if (!existsSync(dataDir)) {
-    require("fs").mkdirSync(dataDir, { recursive: true });
+    mkdirSync(dataDir, { recursive: true });
   }
 }
 
