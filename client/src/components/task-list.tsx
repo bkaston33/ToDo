@@ -65,7 +65,7 @@ export function TaskList({
 
   const overdueTasks = tasks.filter((t) => t.dueDate && isPast(new Date(t.dueDate)) && !isToday(new Date(t.dueDate)));
   const dueTodayTasks = tasks.filter((t) => t.dueDate && isToday(new Date(t.dueDate)));
-  const otherPendingTasks = tasks.filter((t) => !t.completed && (!t.dueDate || (t.dueDate && !isPast(new Date(t.dueDate)) && !isToday(new Date(t.dueDate)))));
+  const otherPendingTasks = tasks.filter((t) => !t.dueDate || (t.dueDate && !isPast(new Date(t.dueDate)) && !isToday(new Date(t.dueDate))));
 
   const activeTasksExist = overdueTasks.length > 0 || dueTodayTasks.length > 0 || otherPendingTasks.length > 0;
 

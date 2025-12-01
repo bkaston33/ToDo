@@ -59,11 +59,24 @@
       "description": null,
       "category": "Work",
       "priority": "High",
-      "completed": false,
+      "completed": true,
       "dueDate": "2025-12-12T05:00:00.000Z",
       "recurrence": "weekly",
       "parentTaskId": "7c02c0fb-b91d-44b1-a425-a5658e283d2f",
       "createdAt": "2025-12-01T23:11:09.785Z"
+    },
+    "45b63367-8370-4c1e-828c-29be93973dbe": {
+      "id": "45b63367-8370-4c1e-828c-29be93973dbe",
+      "title": "Weekly Update",
+      "description": "",
+      "category": "Work",
+      "priority": "High",
+      "completed": false,
+      "dueDate": "2025-12-05T05:00:00.000Z",
+      "recurrence": "weekly",
+      "parentTaskId": "7263faec-d0b2-41bf-9e46-bc85641fd050",
+      "archived": false,
+      "createdAt": "2025-12-01T23:21:32.534Z"
     }
   }
 }
