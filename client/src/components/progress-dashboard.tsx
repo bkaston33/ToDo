@@ -23,6 +23,10 @@ export function ProgressDashboard({ tasks }: ProgressDashboardProps) {
   const dueTodayComplete = dueTodayTasks.filter((t) => t.completed).length;
   const dueTodayRemaining = dueTodayTasks.length - dueTodayComplete;
 
+  const pendingTasks = tasks.filter((t) => !t.dueDate || (t.dueDate && !isPast(new Date(t.dueDate)) && !isToday(new Date(t.dueDate))));
+  const pendingComplete = pendingTasks.filter((t) => t.completed).length;
+  const pendingRemaining = pendingTasks.length - pendingComplete;
+
   const getCategoryStats = (category: Category) => {
     const categoryTasks = tasks.filter((t) => t.category === category);
     const completed = categoryTasks.filter((t) => t.completed).length;
@@ -85,6 +89,20 @@ export function ProgressDashboard({ tasks }: ProgressDashboardProps) {
               <div className="text-right">
                 <p className="text-xs text-muted-foreground">
                   {dueTodayComplete}/{dueTodayTasks.length} completed
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start justify-between pt-2 border-t border-border">
+              <div>
+                <p className="text-sm font-medium text-muted-foreground">Pending</p>
+                <p className="text-2xl font-bold mt-1" data-testid="pending-remaining">
+                  {pendingRemaining}
+                </p>
+              </div>
+              <div className="text-right">
+                <p className="text-xs text-muted-foreground">
+                  {pendingComplete}/{pendingTasks.length} completed
                 </p>
               </div>
             </div>
