@@ -1,5 +1,36 @@
 import { type User, type InsertUser, type Task, type InsertTask, type UpdateTask } from "@shared/schema";
 import { randomUUID } from "crypto";
+import { readFileSync, writeFileSync, existsSync } from "fs";
+import { join } from "path";
+
+const DATA_FILE = join(process.cwd(), "data", "tasks.json");
+
+interface StorageData {
+  users: Record<string, User>;
+  tasks: Record<string, Task>;
+}
+
+function ensureDataDir() {
+  const dataDir = join(process.cwd(), "data");
+  if (!existsSync(dataDir)) {
+    require("fs").mkdirSync(dataDir, { recursive: true });
+  }
+}
+
+function readData(): StorageData {
+  ensureDataDir();
+  try {
+    const data = readFileSync(DATA_FILE, "utf-8");
+    return JSON.parse(data);
+  } catch {
+    return { users: {}, tasks: {} };
+  }
+}
+
+function writeData(data: StorageData) {
+  ensureDataDir();
+  writeFileSync(DATA_FILE, JSON.stringify(data, null, 2));
+}
 
 export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
@@ -13,43 +44,40 @@ export interface IStorage {
   deleteTask(id: string): Promise<boolean>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<string, User>;
-  private tasks: Map<string, Task>;
-
-  constructor() {
-    this.users = new Map();
-    this.tasks = new Map();
-  }
-
+export class FileStorage implements IStorage {
   async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+    const data = readData();
+    return data.users[id];
   }
 
   async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
+    const data = readData();
+    return Object.values(data.users).find((user) => user.username === username);
   }
 
   async createUser(insertUser: InsertUser): Promise<User> {
+    const data = readData();
     const id = randomUUID();
     const user: User = { ...insertUser, id };
-    this.users.set(id, user);
+    data.users[id] = user;
+    writeData(data);
     return user;
   }
 
   async getAllTasks(): Promise<Task[]> {
-    return Array.from(this.tasks.values()).sort((a, b) => {
+    const data = readData();
+    return Object.values(data.tasks).sort((a, b) => {
       return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
     });
   }
 
   async getTask(id: string): Promise<Task | undefined> {
-    return this.tasks.get(id);
+    const data = readData();
+    return data.tasks[id];
   }
 
   async createTask(insertTask: InsertTask): Promise<Task> {
+    const data = readData();
     const id = randomUUID();
     const now = new Date();
     const task: Task = {
@@ -62,12 +90,14 @@ export class MemStorage implements IStorage {
       dueDate: insertTask.dueDate ? new Date(insertTask.dueDate) : null,
       createdAt: now,
     };
-    this.tasks.set(id, task);
+    data.tasks[id] = task;
+    writeData(data);
     return task;
   }
 
   async updateTask(id: string, updates: UpdateTask): Promise<Task | undefined> {
-    const existingTask = this.tasks.get(id);
+    const data = readData();
+    const existingTask = data.tasks[id];
     if (!existingTask) {
       return undefined;
     }
@@ -95,13 +125,20 @@ export class MemStorage implements IStorage {
       updatedTask.dueDate = updates.dueDate ? new Date(updates.dueDate) : null;
     }
 
-    this.tasks.set(id, updatedTask);
+    data.tasks[id] = updatedTask;
+    writeData(data);
     return updatedTask;
   }
 
   async deleteTask(id: string): Promise<boolean> {
-    return this.tasks.delete(id);
+    const data = readData();
+    if (data.tasks[id]) {
+      delete data.tasks[id];
+      writeData(data);
+      return true;
+    }
+    return false;
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new FileStorage();
