@@ -63,10 +63,11 @@ export function TaskList({
     );
   }
 
-  const overdueTasks = tasks.filter((t) => !t.completed && t.dueDate && isPast(new Date(t.dueDate)) && !isToday(new Date(t.dueDate)));
-  const dueTodayTasks = tasks.filter((t) => !t.completed && t.dueDate && isToday(new Date(t.dueDate)));
+  const overdueTasks = tasks.filter((t) => t.dueDate && isPast(new Date(t.dueDate)) && !isToday(new Date(t.dueDate)));
+  const dueTodayTasks = tasks.filter((t) => t.dueDate && isToday(new Date(t.dueDate)));
   const otherPendingTasks = tasks.filter((t) => !t.completed && (!t.dueDate || (t.dueDate && !isPast(new Date(t.dueDate)) && !isToday(new Date(t.dueDate)))));
-  const completedTasks = tasks.filter((t) => t.completed);
+
+  const activeTasksExist = overdueTasks.length > 0 || dueTodayTasks.length > 0 || otherPendingTasks.length > 0;
 
   return (
     <div className="space-y-6" data-testid="task-list">
@@ -127,23 +128,11 @@ export function TaskList({
         </div>
       )}
 
-      {completedTasks.length > 0 && (
-        <div className="space-y-3">
-          <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-wide">
-            Completed ({completedTasks.length})
-          </h2>
-          <div className="space-y-3">
-            {completedTasks.map((task) => (
-              <TaskCard
-                key={task.id}
-                task={task}
-                onToggleComplete={onToggleComplete}
-                onEdit={onEdit}
-                onDelete={onDelete}
-              />
-            ))}
-          </div>
-        </div>
+      {!activeTasksExist && (
+        <EmptyState 
+          type={hasFilter ? "no-results" : "no-tasks"} 
+          onAddTask={onAddTask}
+        />
       )}
     </div>
   );
