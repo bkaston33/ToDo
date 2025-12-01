@@ -152,7 +152,7 @@ export default function Dashboard() {
               <CheckCircle2 className="h-5 w-5 text-primary-foreground" />
             </div>
             <h1 className="text-xl font-semibold tracking-tight" data-testid="text-app-title">
-              TaskFlow
+              ToDo
             </h1>
           </div>
           <div className="flex items-center gap-2">
@@ -176,9 +176,6 @@ export default function Dashboard() {
         <div className="space-y-6 mt-8">
           <div>
             <h2 className="text-2xl font-bold tracking-tight mb-1">My Tasks</h2>
-            <p className="text-muted-foreground">
-              Organize your work and stay productive
-            </p>
           </div>
 
           <QuickAdd 

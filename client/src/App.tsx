@@ -18,7 +18,7 @@ function Router() {
 
 function App() {
   return (
-    <ThemeProvider defaultTheme="light" storageKey="taskflow-theme">
+    <ThemeProvider defaultTheme="light" storageKey="todo-theme">
       <QueryClientProvider client={queryClient}>
         <TooltipProvider>
           <Toaster />

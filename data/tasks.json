@@ -11,7 +11,7 @@
       "dueDate": "2025-12-01T05:00:00.000Z",
       "createdAt": "2025-12-01T23:04:32.927Z",
       "recurrence": "daily",
-      "order": "3"
+      "order": "0"
     },
     "7d1f7abb-ca36-4b67-9b71-dd04e7bc40fd": {
       "id": "7d1f7abb-ca36-4b67-9b71-dd04e7bc40fd",
@@ -23,7 +23,7 @@
       "dueDate": "2025-11-30T05:00:00.000Z",
       "createdAt": "2025-12-01T23:06:56.750Z",
       "recurrence": "none",
-      "order": "0"
+      "order": "1"
     },
     "5434ac95-b9f1-4e8e-a797-b6ed4d04bb64": {
       "id": "5434ac95-b9f1-4e8e-a797-b6ed4d04bb64",
@@ -60,7 +60,7 @@
       "recurrence": "none",
       "parentTaskId": null,
       "archived": false,
-      "order": "1",
+      "order": "3",
       "createdAt": "2025-12-01T23:34:33.795Z"
     },
     "f8026b83-51f5-41a8-904c-8da218377b46": {
