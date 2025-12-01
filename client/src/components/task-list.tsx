@@ -3,7 +3,7 @@ import { TaskCard } from "@/components/task-card";
 import { EmptyState } from "@/components/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card, CardContent } from "@/components/ui/card";
-import { isToday } from "date-fns";
+import { isToday, isPast } from "date-fns";
 
 interface TaskListProps {
   tasks: Task[];
@@ -63,12 +63,32 @@ export function TaskList({
     );
   }
 
+  const overdueTasks = tasks.filter((t) => !t.completed && t.dueDate && isPast(new Date(t.dueDate)) && !isToday(new Date(t.dueDate)));
   const dueTodayTasks = tasks.filter((t) => !t.completed && t.dueDate && isToday(new Date(t.dueDate)));
-  const otherPendingTasks = tasks.filter((t) => !t.completed && (!t.dueDate || !isToday(new Date(t.dueDate))));
+  const otherPendingTasks = tasks.filter((t) => !t.completed && (!t.dueDate || (t.dueDate && !isPast(new Date(t.dueDate)) && !isToday(new Date(t.dueDate)))));
   const completedTasks = tasks.filter((t) => t.completed);
 
   return (
     <div className="space-y-6" data-testid="task-list">
+      {overdueTasks.length > 0 && (
+        <div className="space-y-3">
+          <h2 className="text-sm font-medium text-red-600 dark:text-red-400 uppercase tracking-wide">
+            Overdue ({overdueTasks.length})
+          </h2>
+          <div className="space-y-3">
+            {overdueTasks.map((task) => (
+              <TaskCard
+                key={task.id}
+                task={task}
+                onToggleComplete={onToggleComplete}
+                onEdit={onEdit}
+                onDelete={onDelete}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+
       {dueTodayTasks.length > 0 && (
         <div className="space-y-3">
           <h2 className="text-sm font-medium text-amber-600 dark:text-amber-400 uppercase tracking-wide">
