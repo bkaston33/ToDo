@@ -39,7 +39,7 @@ export function ProgressDashboard({ tasks }: ProgressDashboardProps) {
     <div className="space-y-6" data-testid="progress-dashboard">
       {/* Header Section */}
       <div className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight" data-testid="progress-title">
+        <h1 className="text-2xl font-bold tracking-tight" data-testid="progress-title">
           My Progress
         </h1>
       </div>
