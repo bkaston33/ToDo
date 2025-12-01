@@ -11,13 +11,16 @@ import { TaskForm } from "@/components/task-form";
 import { TaskList } from "@/components/task-list";
 import { EditTaskDialog } from "@/components/edit-task-dialog";
 import { DeleteConfirmDialog } from "@/components/delete-confirm-dialog";
-import { CheckCircle2 } from "lucide-react";
+import { ArchiveDialog } from "@/components/archive-dialog";
+import { CheckCircle2, Archive } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export default function Dashboard() {
   const { toast } = useToast();
   const [activeCategory, setActiveCategory] = useState<Category | null>(null);
   const [editingTask, setEditingTask] = useState<Task | null>(null);
   const [deletingTask, setDeletingTask] = useState<Task | null>(null);
+  const [showArchive, setShowArchive] = useState(false);
 
   const { data: tasks = [], isLoading } = useQuery<Task[]>({
     queryKey: ["/api/tasks"],
@@ -133,7 +136,18 @@ export default function Dashboard() {
               TaskFlow
             </h1>
           </div>
-          <ThemeToggle />
+          <div className="flex items-center gap-2">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setShowArchive(true)}
+              data-testid="button-view-archive"
+            >
+              <Archive className="h-4 w-4 mr-2" />
+              Archive
+            </Button>
+            <ThemeToggle />
+          </div>
         </div>
       </header>
 
@@ -189,6 +203,11 @@ export default function Dashboard() {
         onOpenChange={(open) => !open && setDeletingTask(null)}
         onConfirm={handleDeleteTask}
         isPending={deleteTaskMutation.isPending}
+      />
+
+      <ArchiveDialog
+        open={showArchive}
+        onOpenChange={setShowArchive}
       />
     </div>
   );

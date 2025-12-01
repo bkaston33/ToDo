@@ -140,6 +140,7 @@ export class FileStorage implements IStorage {
           dueDate: nextDueDate,
           recurrence: existingTask.recurrence,
           parentTaskId: id,
+          archived: false,
           createdAt: now,
         };
         
