@@ -91,6 +91,7 @@ export class FileStorage implements IStorage {
       recurrence: insertTask.recurrence ?? "none",
       parentTaskId: null,
       archived: false,
+      order: null,
       createdAt: now,
     };
     data.tasks[id] = task;
@@ -107,6 +108,7 @@ export class FileStorage implements IStorage {
 
     const updatedTask: Task = {
       ...existingTask,
+      order: existingTask.order || null,
     };
 
     if (updates.title !== undefined) {

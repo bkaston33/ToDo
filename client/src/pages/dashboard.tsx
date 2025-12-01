@@ -204,6 +204,7 @@ export default function Dashboard() {
             onToggleComplete={handleToggleComplete}
             onEdit={setEditingTask}
             onDelete={setDeletingTask}
+            onReorder={handleReorder}
           />
         </div>
       </main>
