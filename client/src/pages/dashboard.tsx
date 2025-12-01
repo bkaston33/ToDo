@@ -140,11 +140,6 @@ export default function Dashboard() {
       <main className="container mx-auto px-4 py-6 md:px-6 lg:px-8">
         <ProgressDashboard tasks={tasks} />
 
-        <QuickAdd 
-          onAdd={handleCreateTask}
-          isPending={createTaskMutation.isPending}
-        />
-
         <div className="space-y-6 mt-8">
           <div>
             <h2 className="text-2xl font-bold tracking-tight mb-1">My Tasks</h2>
@@ -152,6 +147,11 @@ export default function Dashboard() {
               Organize your work and stay productive
             </p>
           </div>
+
+          <QuickAdd 
+            onAdd={handleCreateTask}
+            isPending={createTaskMutation.isPending}
+          />
 
           <CategoryFilter
             tasks={tasks}
