@@ -36,6 +36,7 @@ export const tasks = pgTable("tasks", {
   dueDate: timestamp("due_date"),
   recurrence: text("recurrence").notNull().default("none").$type<Recurrence>(),
   parentTaskId: varchar("parent_task_id"),
+  archived: boolean("archived").notNull().default(false),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 
@@ -57,6 +58,7 @@ export const updateTaskSchema = z.object({
   completed: z.boolean().optional(),
   dueDate: z.string().optional().nullable(),
   recurrence: z.enum(RECURRENCES).optional(),
+  archived: z.boolean().optional(),
 });
 
 export type InsertTask = z.infer<typeof insertTaskSchema>;

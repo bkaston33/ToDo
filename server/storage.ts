@@ -90,6 +90,7 @@ export class FileStorage implements IStorage {
       dueDate: insertTask.dueDate ? new Date(insertTask.dueDate) : null,
       recurrence: insertTask.recurrence ?? "none",
       parentTaskId: null,
+      archived: false,
       createdAt: now,
     };
     data.tasks[id] = task;
@@ -150,6 +151,9 @@ export class FileStorage implements IStorage {
     }
     if (updates.recurrence !== undefined) {
       updatedTask.recurrence = updates.recurrence;
+    }
+    if (updates.archived !== undefined) {
+      updatedTask.archived = updates.archived;
     }
 
     data.tasks[id] = updatedTask;
