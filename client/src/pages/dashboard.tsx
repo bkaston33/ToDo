@@ -176,7 +176,7 @@ export default function Dashboard() {
         <div className="border-t pt-8 mt-12">
           <div className="space-y-6">
             <div>
-              <h2 className="text-2xl font-bold tracking-tight">My Tasks</h2>
+              <h2 className="text-3xl font-bold tracking-tight">My Tasks</h2>
             </div>
 
           <QuickAdd 
