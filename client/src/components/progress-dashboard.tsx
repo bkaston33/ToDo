@@ -53,41 +53,22 @@ export function ProgressDashboard({ tasks }: ProgressDashboardProps) {
         </Card>
 
         {/* Today's Stats */}
-        <div className="lg:col-span-2 grid gap-4 sm:grid-cols-2">
-          <Card className="p-6 bg-gradient-to-br from-emerald-500/5 to-emerald-500/10 border-emerald-500/20 hover-elevate">
-            <div className="flex items-start justify-between mb-3">
-              <div>
-                <p className="text-sm font-medium text-muted-foreground">Today's Completed</p>
-                <p className="text-3xl font-bold mt-1" data-testid="today-completed-count">
-                  {todayCompleted}
-                </p>
-              </div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-500/20">
-                <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
-              </div>
+        <Card className="lg:col-span-2 p-6 bg-gradient-to-br from-emerald-500/5 to-emerald-500/10 border-emerald-500/20 hover-elevate">
+          <div className="flex items-start justify-between">
+            <div>
+              <p className="text-sm font-medium text-muted-foreground">Today's Completed</p>
+              <p className="text-3xl font-bold mt-1" data-testid="today-completed-count">
+                {todayCompleted}
+              </p>
             </div>
-            <p className="text-xs text-muted-foreground">
-              {todayTasks.length} task{todayTasks.length !== 1 ? 's' : ''} for today
-            </p>
-          </Card>
-
-          <Card className="p-6 bg-gradient-to-br from-blue-500/5 to-blue-500/10 border-blue-500/20 hover-elevate">
-            <div className="flex items-start justify-between mb-3">
-              <div>
-                <p className="text-sm font-medium text-muted-foreground">Total Progress</p>
-                <p className="text-3xl font-bold mt-1" data-testid="total-progress-percentage">
-                  {Math.round(overallProgress)}%
-                </p>
-              </div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-500/20">
-                <Calendar className="h-5 w-5 text-blue-600 dark:text-blue-400" />
-              </div>
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-500/20">
+              <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
             </div>
-            <p className="text-xs text-muted-foreground">
-              {completedTasks} of {totalTasks} tasks completed
-            </p>
-          </Card>
-        </div>
+          </div>
+          <p className="text-xs text-muted-foreground mt-3">
+            {todayTasks.length} task{todayTasks.length !== 1 ? 's' : ''} for today
+          </p>
+        </Card>
       </div>
 
       {/* Category Progress Bars */}
