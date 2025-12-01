@@ -5,7 +5,6 @@ import { type Task, type Category, type InsertTask, type UpdateTask } from "@sha
 import { useToast } from "@/hooks/use-toast";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { ProgressDashboard } from "@/components/progress-dashboard";
-import { StatsPanel } from "@/components/stats-panel";
 import { CategoryFilter } from "@/components/category-filter";
 import { TaskForm } from "@/components/task-form";
 import { TaskList } from "@/components/task-list";
@@ -140,39 +139,33 @@ export default function Dashboard() {
       <main className="container mx-auto px-4 py-6 md:px-6 lg:px-8">
         <ProgressDashboard tasks={tasks} />
 
-        <div className="grid gap-8 lg:grid-cols-3 mt-8">
-          <div className="lg:col-span-2 space-y-6">
-            <div>
-              <h2 className="text-2xl font-bold tracking-tight mb-1">My Tasks</h2>
-              <p className="text-muted-foreground">
-                Organize your work and stay productive
-              </p>
-            </div>
-
-            <CategoryFilter
-              tasks={tasks}
-              activeCategory={activeCategory}
-              onCategoryChange={setActiveCategory}
-            />
-
-            <TaskForm
-              onSubmit={handleCreateTask}
-              isPending={createTaskMutation.isPending}
-            />
-
-            <TaskList
-              tasks={filteredTasks}
-              isLoading={isLoading}
-              hasFilter={activeCategory !== null}
-              onToggleComplete={handleToggleComplete}
-              onEdit={setEditingTask}
-              onDelete={setDeletingTask}
-            />
+        <div className="space-y-6 mt-8">
+          <div>
+            <h2 className="text-2xl font-bold tracking-tight mb-1">My Tasks</h2>
+            <p className="text-muted-foreground">
+              Organize your work and stay productive
+            </p>
           </div>
 
-          <aside className="lg:sticky lg:top-24 lg:self-start">
-            <StatsPanel tasks={tasks} />
-          </aside>
+          <CategoryFilter
+            tasks={tasks}
+            activeCategory={activeCategory}
+            onCategoryChange={setActiveCategory}
+          />
+
+          <TaskForm
+            onSubmit={handleCreateTask}
+            isPending={createTaskMutation.isPending}
+          />
+
+          <TaskList
+            tasks={filteredTasks}
+            isLoading={isLoading}
+            hasFilter={activeCategory !== null}
+            onToggleComplete={handleToggleComplete}
+            onEdit={setEditingTask}
+            onDelete={setDeletingTask}
+          />
         </div>
       </main>
 
