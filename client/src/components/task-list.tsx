@@ -3,6 +3,7 @@ import { TaskCard } from "@/components/task-card";
 import { EmptyState } from "@/components/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card, CardContent } from "@/components/ui/card";
+import { isToday } from "date-fns";
 
 interface TaskListProps {
   tasks: Task[];

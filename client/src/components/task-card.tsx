@@ -30,7 +30,7 @@ export function TaskCard({ task, onToggleComplete, onEdit, onDelete }: TaskCardP
       className={cn(
         "group transition-all duration-200 hover-elevate",
         "border-l-4",
-        categoryColors.border,
+        isOverdue ? "border-red-500 bg-red-50/50 dark:bg-red-950/20" : categoryColors.border,
         task.completed && "opacity-60"
       )}
       data-testid={`task-card-${task.id}`}
