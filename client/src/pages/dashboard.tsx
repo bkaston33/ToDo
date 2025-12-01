@@ -5,6 +5,7 @@ import { type Task, type Category, type InsertTask, type UpdateTask } from "@sha
 import { useToast } from "@/hooks/use-toast";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { ProgressDashboard } from "@/components/progress-dashboard";
+import { QuickAdd } from "@/components/quick-add";
 import { CategoryFilter } from "@/components/category-filter";
 import { TaskForm } from "@/components/task-form";
 import { TaskList } from "@/components/task-list";
@@ -138,6 +139,11 @@ export default function Dashboard() {
 
       <main className="container mx-auto px-4 py-6 md:px-6 lg:px-8">
         <ProgressDashboard tasks={tasks} />
+
+        <QuickAdd 
+          onAdd={handleCreateTask}
+          isPending={createTaskMutation.isPending}
+        />
 
         <div className="space-y-6 mt-8">
           <div>
