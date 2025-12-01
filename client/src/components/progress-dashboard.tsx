@@ -65,13 +65,13 @@ export function ProgressDashboard({ tasks }: ProgressDashboardProps) {
                   <AlertCircle className="h-4 w-4 text-red-600 dark:text-red-400" />
                   Overdue
                 </p>
-                <p className="text-2xl font-bold mt-1" data-testid="overdue-remaining">
-                  {overdueRemaining}
+                <p className="text-2xl font-bold mt-1" data-testid="overdue-percentage">
+                  {overdueTasks.length > 0 ? Math.round((overdueComplete / overdueTasks.length) * 100) : 0}%
                 </p>
               </div>
               <div className="text-right">
                 <p className="text-xs text-muted-foreground">
-                  {overdueComplete}/{overdueTasks.length} completed
+                  {overdueComplete}/{overdueTasks.length} complete
                 </p>
               </div>
             </div>
@@ -82,13 +82,13 @@ export function ProgressDashboard({ tasks }: ProgressDashboardProps) {
                   <Calendar className="h-4 w-4 text-amber-600 dark:text-amber-400" />
                   Due Today
                 </p>
-                <p className="text-2xl font-bold mt-1" data-testid="due-today-remaining">
-                  {dueTodayRemaining}
+                <p className="text-2xl font-bold mt-1" data-testid="due-today-percentage">
+                  {dueTodayTasks.length > 0 ? Math.round((dueTodayComplete / dueTodayTasks.length) * 100) : 0}%
                 </p>
               </div>
               <div className="text-right">
                 <p className="text-xs text-muted-foreground">
-                  {dueTodayComplete}/{dueTodayTasks.length} completed
+                  {dueTodayComplete}/{dueTodayTasks.length} complete
                 </p>
               </div>
             </div>
@@ -96,13 +96,13 @@ export function ProgressDashboard({ tasks }: ProgressDashboardProps) {
             <div className="flex items-start justify-between pt-2 border-t border-border">
               <div>
                 <p className="text-sm font-medium text-muted-foreground">Pending</p>
-                <p className="text-2xl font-bold mt-1" data-testid="pending-remaining">
-                  {pendingRemaining}
+                <p className="text-2xl font-bold mt-1" data-testid="pending-percentage">
+                  {pendingTasks.length > 0 ? Math.round((pendingComplete / pendingTasks.length) * 100) : 0}%
                 </p>
               </div>
               <div className="text-right">
                 <p className="text-xs text-muted-foreground">
-                  {pendingComplete}/{pendingTasks.length} completed
+                  {pendingComplete}/{pendingTasks.length} complete
                 </p>
               </div>
             </div>
