@@ -2,7 +2,8 @@ import { type Task, CATEGORIES, CATEGORY_COLORS, type Category } from "@shared/s
 import { Progress } from "@/components/ui/progress";
 import { Card } from "@/components/ui/card";
 import { CircularProgress } from "@/components/circular-progress";
-import { CheckCircle2, Calendar } from "lucide-react";
+import { AlertCircle, Calendar } from "lucide-react";
+import { isToday, isPast } from "date-fns";
 
 interface ProgressDashboardProps {
   tasks: Task[];
@@ -13,15 +14,14 @@ export function ProgressDashboard({ tasks }: ProgressDashboardProps) {
   const completedTasks = tasks.filter((t) => t.completed).length;
   const overallProgress = totalTasks > 0 ? (completedTasks / totalTasks) * 100 : 0;
 
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  
-  const todayTasks = tasks.filter((t) => {
-    const taskDate = new Date(t.createdAt);
-    taskDate.setHours(0, 0, 0, 0);
-    return taskDate.getTime() === today.getTime();
-  });
-  const todayCompleted = todayTasks.filter((t) => t.completed).length;
+  // Overdue and Due Today tracking
+  const overdueTasks = tasks.filter((t) => t.dueDate && isPast(new Date(t.dueDate)) && !isToday(new Date(t.dueDate)));
+  const overdueComplete = overdueTasks.filter((t) => t.completed).length;
+  const overdueRemaining = overdueTasks.length - overdueComplete;
+
+  const dueTodayTasks = tasks.filter((t) => t.dueDate && isToday(new Date(t.dueDate)));
+  const dueTodayComplete = dueTodayTasks.filter((t) => t.completed).length;
+  const dueTodayRemaining = dueTodayTasks.length - dueTodayComplete;
 
   const getCategoryStats = (category: Category) => {
     const categoryTasks = tasks.filter((t) => t.category === category);
@@ -52,22 +52,43 @@ export function ProgressDashboard({ tasks }: ProgressDashboardProps) {
           </div>
         </Card>
 
-        {/* Today's Stats */}
-        <Card className="lg:col-span-2 p-6 bg-gradient-to-br from-emerald-500/5 to-emerald-500/10 border-emerald-500/20 hover-elevate">
-          <div className="flex items-start justify-between">
-            <div>
-              <p className="text-sm font-medium text-muted-foreground">Today's Completed</p>
-              <p className="text-3xl font-bold mt-1" data-testid="today-completed-count">
-                {todayCompleted}
-              </p>
+        {/* Urgent Attention: Overdue and Due Today */}
+        <Card className="lg:col-span-2 p-6 bg-gradient-to-br from-amber-500/5 to-amber-500/10 border-amber-500/20 hover-elevate">
+          <div className="space-y-4">
+            <div className="flex items-start justify-between">
+              <div>
+                <p className="text-sm font-medium text-muted-foreground flex items-center gap-2">
+                  <AlertCircle className="h-4 w-4 text-red-600 dark:text-red-400" />
+                  Overdue
+                </p>
+                <p className="text-2xl font-bold mt-1" data-testid="overdue-remaining">
+                  {overdueRemaining}
+                </p>
+              </div>
+              <div className="text-right">
+                <p className="text-xs text-muted-foreground">
+                  {overdueComplete}/{overdueTasks.length} completed
+                </p>
+              </div>
             </div>
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-500/20">
-              <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+
+            <div className="flex items-start justify-between pt-2 border-t border-border">
+              <div>
+                <p className="text-sm font-medium text-muted-foreground flex items-center gap-2">
+                  <Calendar className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+                  Due Today
+                </p>
+                <p className="text-2xl font-bold mt-1" data-testid="due-today-remaining">
+                  {dueTodayRemaining}
+                </p>
+              </div>
+              <div className="text-right">
+                <p className="text-xs text-muted-foreground">
+                  {dueTodayComplete}/{dueTodayTasks.length} completed
+                </p>
+              </div>
             </div>
           </div>
-          <p className="text-xs text-muted-foreground mt-3">
-            {todayTasks.length} task{todayTasks.length !== 1 ? 's' : ''} for today
-          </p>
         </Card>
       </div>
 
