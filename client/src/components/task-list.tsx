@@ -63,9 +63,22 @@ export function TaskList({
     );
   }
 
-  const overdueTasks = tasks.filter((t) => t.dueDate && isPast(new Date(t.dueDate)) && !isToday(new Date(t.dueDate)));
-  const dueTodayTasks = tasks.filter((t) => t.dueDate && isToday(new Date(t.dueDate)));
-  const otherPendingTasks = tasks.filter((t) => !t.dueDate || (t.dueDate && !isPast(new Date(t.dueDate)) && !isToday(new Date(t.dueDate))));
+  const sortTasksByCompletion = (tasksToSort: Task[]) => {
+    return [...tasksToSort].sort((a, b) => {
+      if (a.completed === b.completed) return 0;
+      return a.completed ? 1 : -1;
+    });
+  };
+
+  const overdueTasks = sortTasksByCompletion(
+    tasks.filter((t) => t.dueDate && isPast(new Date(t.dueDate)) && !isToday(new Date(t.dueDate)))
+  );
+  const dueTodayTasks = sortTasksByCompletion(
+    tasks.filter((t) => t.dueDate && isToday(new Date(t.dueDate)))
+  );
+  const otherPendingTasks = sortTasksByCompletion(
+    tasks.filter((t) => !t.dueDate || (t.dueDate && !isPast(new Date(t.dueDate)) && !isToday(new Date(t.dueDate))))
+  );
 
   const activeTasksExist = overdueTasks.length > 0 || dueTodayTasks.length > 0 || otherPendingTasks.length > 0;
 
