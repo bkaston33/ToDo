@@ -3,43 +3,47 @@
   "tasks": {
     "8184630c-d0f3-4c4a-9ac8-a1778750074d": {
       "id": "8184630c-d0f3-4c4a-9ac8-a1778750074d",
-      "title": "ABC",
+      "title": "Gym",
+      "description": "",
+      "category": "Health",
+      "priority": "Medium",
+      "completed": false,
+      "dueDate": "2025-12-01T05:00:00.000Z",
+      "createdAt": "2025-12-01T23:04:32.927Z",
+      "recurrence": "daily"
+    },
+    "7d1f7abb-ca36-4b67-9b71-dd04e7bc40fd": {
+      "id": "7d1f7abb-ca36-4b67-9b71-dd04e7bc40fd",
+      "title": "First 90 days",
       "description": "",
       "category": "Work",
       "priority": "Medium",
       "completed": false,
-      "dueDate": "2025-12-01T05:00:00.000Z",
-      "createdAt": "2025-12-01T23:04:32.927Z"
-    },
-    "7d1f7abb-ca36-4b67-9b71-dd04e7bc40fd": {
-      "id": "7d1f7abb-ca36-4b67-9b71-dd04e7bc40fd",
-      "title": "DEF",
-      "description": "",
-      "category": "Other",
-      "priority": "Medium",
-      "completed": false,
       "dueDate": "2025-11-30T05:00:00.000Z",
-      "createdAt": "2025-12-01T23:06:56.750Z"
+      "createdAt": "2025-12-01T23:06:56.750Z",
+      "recurrence": "none"
     },
     "5434ac95-b9f1-4e8e-a797-b6ed4d04bb64": {
       "id": "5434ac95-b9f1-4e8e-a797-b6ed4d04bb64",
-      "title": "GGG",
-      "description": null,
-      "category": "Other",
+      "title": "Pay parking tickets",
+      "description": "",
+      "category": "Personal",
       "priority": "Medium",
       "completed": false,
-      "dueDate": null,
-      "createdAt": "2025-12-01T23:07:18.373Z"
+      "dueDate": "2025-12-05T05:00:00.000Z",
+      "createdAt": "2025-12-01T23:07:18.373Z",
+      "recurrence": "none"
     },
     "39314b8f-506e-4c5c-8e2a-e344a4046fa8": {
       "id": "39314b8f-506e-4c5c-8e2a-e344a4046fa8",
-      "title": "HHH",
-      "description": null,
-      "category": "Other",
+      "title": "Schedule Board Meeting",
+      "description": "",
+      "category": "Work",
       "priority": "Medium",
       "completed": true,
-      "dueDate": null,
-      "createdAt": "2025-12-01T23:07:28.972Z"
+      "dueDate": "2025-12-02T05:00:00.000Z",
+      "createdAt": "2025-12-01T23:07:28.972Z",
+      "recurrence": "none"
     }
   }
 }

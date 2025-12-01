@@ -124,6 +124,25 @@ export default function Dashboard() {
     toggleCompleteMutation.mutate({ id, completed });
   };
 
+  const reorderMutation = useMutation({
+    mutationFn: (taskIds: string[]) =>
+      apiRequest("POST", "/api/tasks/reorder", { taskIds }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/tasks"] });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to reorder tasks.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleReorder = (taskIds: string[]) => {
+    reorderMutation.mutate(taskIds);
+  };
+
   return (
     <div className="min-h-screen bg-background" data-testid="dashboard-page">
       <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">

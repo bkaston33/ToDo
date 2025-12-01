@@ -3,7 +3,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { type Task, CATEGORY_COLORS, PRIORITY_COLORS } from "@shared/schema";
-import { Pencil, Trash2, Calendar, ChevronDown, ChevronUp, Repeat2 } from "lucide-react";
+import { Pencil, Trash2, Calendar, ChevronDown, ChevronUp, Repeat2, GripVertical } from "lucide-react";
 import { format, isPast, isToday } from "date-fns";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
@@ -13,9 +13,10 @@ interface TaskCardProps {
   onToggleComplete: (id: string, completed: boolean) => void;
   onEdit: (task: Task) => void;
   onDelete: (task: Task) => void;
+  isDragging?: boolean;
 }
 
-export function TaskCard({ task, onToggleComplete, onEdit, onDelete }: TaskCardProps) {
+export function TaskCard({ task, onToggleComplete, onEdit, onDelete, isDragging }: TaskCardProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   const categoryColors = CATEGORY_COLORS[task.category];
   const priorityColors = PRIORITY_COLORS[task.priority];
@@ -31,12 +32,17 @@ export function TaskCard({ task, onToggleComplete, onEdit, onDelete }: TaskCardP
         "group transition-all duration-200 hover-elevate",
         "border-l-4",
         isOverdue ? "border-red-500 bg-red-50/50 dark:bg-red-950/20" : categoryColors.border,
-        task.completed && "opacity-60"
+        task.completed && "opacity-60",
+        isDragging && "opacity-50 bg-muted"
       )}
+      draggable
       data-testid={`task-card-${task.id}`}
     >
       <CardContent className="p-4">
         <div className="flex items-start gap-3">
+          <div className="cursor-grab active:cursor-grabbing text-muted-foreground mt-1 opacity-0 group-hover:opacity-100 transition-opacity" data-testid={`drag-handle-${task.id}`}>
+            <GripVertical className="h-4 w-4" />
+          </div>
           <Checkbox
             checked={task.completed}
             onCheckedChange={(checked) => onToggleComplete(task.id, checked as boolean)}

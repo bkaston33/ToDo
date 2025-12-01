@@ -123,5 +123,30 @@ export async function registerRoutes(
     }
   });
 
+  app.post("/api/tasks/reorder", async (req, res) => {
+    try {
+      const { taskIds } = req.body;
+      if (!Array.isArray(taskIds)) {
+        return res.status(400).json({ error: "taskIds must be an array" });
+      }
+      
+      const updates = taskIds.map((id: string, index: number) => ({
+        id,
+        order: String(index)
+      }));
+
+      const updatedTasks = [];
+      for (const update of updates) {
+        const task = await storage.updateTask(update.id, { order: update.order });
+        if (task) updatedTasks.push(task);
+      }
+      
+      res.json(updatedTasks);
+    } catch (error) {
+      console.error("Error reordering tasks:", error);
+      res.status(500).json({ error: "Failed to reorder tasks" });
+    }
+  });
+
   return httpServer;
 }

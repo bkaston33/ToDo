@@ -4,6 +4,7 @@ import { EmptyState } from "@/components/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card, CardContent } from "@/components/ui/card";
 import { isToday, isPast } from "date-fns";
+import { useState } from "react";
 
 interface TaskListProps {
   tasks: Task[];
@@ -12,6 +13,7 @@ interface TaskListProps {
   onToggleComplete: (id: string, completed: boolean) => void;
   onEdit: (task: Task) => void;
   onDelete: (task: Task) => void;
+  onReorder?: (taskIds: string[]) => void;
   onAddTask?: () => void;
 }
 
@@ -42,8 +44,10 @@ export function TaskList({
   onToggleComplete, 
   onEdit, 
   onDelete,
+  onReorder,
   onAddTask 
 }: TaskListProps) {
+  const [draggedTaskId, setDraggedTaskId] = useState<string | null>(null);
   if (isLoading) {
     return (
       <div className="space-y-3" data-testid="task-list-loading">
@@ -82,8 +86,36 @@ export function TaskList({
 
   const activeTasksExist = overdueTasks.length > 0 || dueTodayTasks.length > 0 || otherPendingTasks.length > 0;
 
+  const handleDragStart = (e: React.DragEvent<HTMLDivElement>, taskId: string) => {
+    setDraggedTaskId(taskId);
+    e.dataTransfer.effectAllowed = "move";
+  };
+
+  const handleDragEnd = () => {
+    setDraggedTaskId(null);
+  };
+
+  const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    const allTaskIds = [
+      ...overdueTasks,
+      ...dueTodayTasks,
+      ...otherPendingTasks
+    ].map(t => t.id);
+    
+    if (draggedTaskId && onReorder) {
+      onReorder(allTaskIds);
+    }
+    setDraggedTaskId(null);
+  };
+
+  const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = "move";
+  };
+
   return (
-    <div className="space-y-6" data-testid="task-list">
+    <div className="space-y-6" data-testid="task-list" onDragOver={handleDragOver} onDrop={handleDrop}>
       {overdueTasks.length > 0 && (
         <div className="space-y-3">
           <h2 className="text-sm font-medium text-red-600 dark:text-red-400 uppercase tracking-wide">
@@ -91,13 +123,20 @@ export function TaskList({
           </h2>
           <div className="space-y-3">
             {overdueTasks.map((task) => (
-              <TaskCard
+              <div
                 key={task.id}
-                task={task}
-                onToggleComplete={onToggleComplete}
-                onEdit={onEdit}
-                onDelete={onDelete}
-              />
+                draggable
+                onDragStart={(e) => handleDragStart(e, task.id)}
+                onDragEnd={handleDragEnd}
+              >
+                <TaskCard
+                  task={task}
+                  onToggleComplete={onToggleComplete}
+                  onEdit={onEdit}
+                  onDelete={onDelete}
+                  isDragging={draggedTaskId === task.id}
+                />
+              </div>
             ))}
           </div>
         </div>
@@ -110,13 +149,20 @@ export function TaskList({
           </h2>
           <div className="space-y-3">
             {dueTodayTasks.map((task) => (
-              <TaskCard
+              <div
                 key={task.id}
-                task={task}
-                onToggleComplete={onToggleComplete}
-                onEdit={onEdit}
-                onDelete={onDelete}
-              />
+                draggable
+                onDragStart={(e) => handleDragStart(e, task.id)}
+                onDragEnd={handleDragEnd}
+              >
+                <TaskCard
+                  task={task}
+                  onToggleComplete={onToggleComplete}
+                  onEdit={onEdit}
+                  onDelete={onDelete}
+                  isDragging={draggedTaskId === task.id}
+                />
+              </div>
             ))}
           </div>
         </div>
@@ -129,13 +175,20 @@ export function TaskList({
           </h2>
           <div className="space-y-3">
             {otherPendingTasks.map((task) => (
-              <TaskCard
+              <div
                 key={task.id}
-                task={task}
-                onToggleComplete={onToggleComplete}
-                onEdit={onEdit}
-                onDelete={onDelete}
-              />
+                draggable
+                onDragStart={(e) => handleDragStart(e, task.id)}
+                onDragEnd={handleDragEnd}
+              >
+                <TaskCard
+                  task={task}
+                  onToggleComplete={onToggleComplete}
+                  onEdit={onEdit}
+                  onDelete={onDelete}
+                  isDragging={draggedTaskId === task.id}
+                />
+              </div>
             ))}
           </div>
         </div>
