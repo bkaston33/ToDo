@@ -138,7 +138,9 @@ export default function Dashboard() {
       </header>
 
       <main className="container mx-auto px-4 py-6 md:px-6 lg:px-8">
-        <div className="grid gap-8 lg:grid-cols-3">
+        <ProgressDashboard tasks={tasks} />
+
+        <div className="grid gap-8 lg:grid-cols-3 mt-8">
           <div className="lg:col-span-2 space-y-6">
             <div>
               <h2 className="text-2xl font-bold tracking-tight mb-1">My Tasks</h2>
