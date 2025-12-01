@@ -42,9 +42,6 @@ export function ProgressDashboard({ tasks }: ProgressDashboardProps) {
         <h1 className="text-3xl font-bold tracking-tight" data-testid="progress-title">
           Your Progress
         </h1>
-        <p className="text-muted-foreground">
-          Track your productivity and task completion
-        </p>
       </div>
 
       {/* Overall Progress and Today's Stats */}
