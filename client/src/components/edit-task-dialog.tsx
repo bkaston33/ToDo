@@ -27,8 +27,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { insertTaskSchema, CATEGORIES, PRIORITIES, CATEGORY_COLORS, type Task, type UpdateTask, type Category, type Priority } from "@shared/schema";
-import { Calendar as CalendarIcon, Loader2 } from "lucide-react";
+import { insertTaskSchema, CATEGORIES, PRIORITIES, RECURRENCES, CATEGORY_COLORS, type Task, type UpdateTask, type Category, type Priority, type Recurrence } from "@shared/schema";
+import { Calendar as CalendarIcon, Loader2, Repeat2 } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { useEffect } from "react";
@@ -40,6 +40,7 @@ interface FormValues {
   priority: Priority;
   completed: boolean;
   dueDate: string | null;
+  recurrence: Recurrence;
 }
 
 interface EditTaskDialogProps {
@@ -60,6 +61,7 @@ export function EditTaskDialog({ task, open, onOpenChange, onSubmit, isPending }
       priority: "Medium",
       completed: false,
       dueDate: null,
+      recurrence: "none",
     },
   });
 
@@ -72,6 +74,7 @@ export function EditTaskDialog({ task, open, onOpenChange, onSubmit, isPending }
         priority: task.priority,
         completed: task.completed,
         dueDate: task.dueDate ? new Date(task.dueDate).toISOString() : null,
+        recurrence: task.recurrence || "none",
       });
     }
   }, [task, form]);
@@ -215,6 +218,31 @@ export function EditTaskDialog({ task, open, onOpenChange, onSubmit, isPending }
                       />
                     </PopoverContent>
                   </Popover>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="recurrence"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Recurrence (optional)</FormLabel>
+                  <Select onValueChange={field.onChange} value={field.value}>
+                    <FormControl>
+                      <SelectTrigger data-testid="select-edit-recurrence">
+                        <SelectValue placeholder="Select recurrence" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      {RECURRENCES.map((recurrence) => (
+                        <SelectItem key={recurrence} value={recurrence} data-testid={`option-edit-recurrence-${recurrence}`}>
+                          {recurrence === "none" ? "No recurrence" : recurrence.charAt(0).toUpperCase() + recurrence.slice(1)}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                   <FormMessage />
                 </FormItem>
               )}

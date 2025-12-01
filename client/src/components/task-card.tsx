@@ -3,7 +3,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { type Task, CATEGORY_COLORS, PRIORITY_COLORS } from "@shared/schema";
-import { Pencil, Trash2, Calendar, ChevronDown, ChevronUp } from "lucide-react";
+import { Pencil, Trash2, Calendar, ChevronDown, ChevronUp, Repeat2 } from "lucide-react";
 import { format, isPast, isToday } from "date-fns";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
@@ -121,6 +121,17 @@ export function TaskCard({ task, onToggleComplete, onEdit, onDelete }: TaskCardP
                 >
                   <Calendar className="h-3 w-3" />
                   {isOverdue ? "Overdue" : isDueToday ? "Today" : format(new Date(task.dueDate), "MMM d")}
+                </Badge>
+              )}
+
+              {task.recurrence && task.recurrence !== "none" && (
+                <Badge 
+                  variant="secondary" 
+                  className="text-xs font-medium gap-1"
+                  data-testid={`badge-recurrence-${task.id}`}
+                >
+                  <Repeat2 className="h-3 w-3" />
+                  {task.recurrence.charAt(0).toUpperCase() + task.recurrence.slice(1)}
                 </Badge>
               )}
             </div>

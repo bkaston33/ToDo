@@ -21,8 +21,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { insertTaskSchema, CATEGORIES, PRIORITIES, CATEGORY_COLORS, type InsertTask } from "@shared/schema";
-import { Plus, Calendar as CalendarIcon, X } from "lucide-react";
+import { insertTaskSchema, CATEGORIES, PRIORITIES, RECURRENCES, CATEGORY_COLORS, type InsertTask } from "@shared/schema";
+import { Plus, Calendar as CalendarIcon, X, Repeat2 } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
@@ -44,6 +44,7 @@ export function TaskForm({ onSubmit, isPending }: TaskFormProps) {
       priority: "Medium",
       completed: false,
       dueDate: null,
+      recurrence: "none",
     },
   });
 
@@ -211,6 +212,31 @@ export function TaskForm({ onSubmit, isPending }: TaskFormProps) {
                       />
                     </PopoverContent>
                   </Popover>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="recurrence"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Recurrence (optional)</FormLabel>
+                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <FormControl>
+                      <SelectTrigger data-testid="select-recurrence">
+                        <SelectValue placeholder="Select recurrence" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      {RECURRENCES.map((recurrence) => (
+                        <SelectItem key={recurrence} value={recurrence} data-testid={`option-recurrence-${recurrence}`}>
+                          {recurrence === "none" ? "No recurrence" : recurrence.charAt(0).toUpperCase() + recurrence.slice(1)}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                   <FormMessage />
                 </FormItem>
               )}
